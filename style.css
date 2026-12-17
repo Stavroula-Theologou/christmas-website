@@ -1,6 +1,50 @@
+/* 1. GENERAL STYLES */
+
 * {
     box-sizing: border-box;
 }
+
+.header,
+nav a,
+.christmas-card,
+button,
+.footer {
+    color: white;
+}
+
+.header,
+button:hover,
+.footer {
+    background-color: #4d2c36;
+}
+
+
+/* 2. HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 5px 20px;
+}
+
+
+/* 3. NAVIGATION */
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+
+/* 4. MAIN CONTENT */
 
 body {
     margin: 0;
@@ -11,29 +55,6 @@ body {
     flex-direction: column;
     padding-top: 70px;
 }
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: #4d2c36;
-    color: white;
-    padding: 5px 20px;
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
 
 .christmas-card {
     display: flex;
@@ -51,7 +72,6 @@ nav a {
     #5f4b17,
     #978531 
     );   
-    color: white;
     border-radius: 50%;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
     text-align: center;
@@ -100,32 +120,51 @@ nav a {
     object-fit: cover;
 }
 
+
+/* 6. BUTTONS */
+
 button {
     display: block;
     width: 100px;
     height: 50px;
     margin: 5px auto 70px;
     background-color: rgb(127, 113, 131);
-    color: white;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    animation: buttonAnimation 2s infinite;
+
 }
 
-button:active {
-    background-color: rgb(82, 39, 63);
-    transform: scale(0.95);
+button:hover {
+    transform: scale(1.05);
 }
 
+@keyframes buttonAnimation {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* 7. FOOTER */
 
 .footer {
-    background-color: #442231;
-    color: white;
     padding: 10px 20px;
     text-align: center;
     width: 100%;
 }
 
+
+/* 8. RESPONSIVE DESIGN */
 
 /* Tablet */
 @media (max-width: 900px) {
